@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostMesh</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <svg class="brandmark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 8 24 8 16 24 8 8M8 8 16 16 24 8M16 16V24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g fill="currentColor"><circle cx="8" cy="8" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="16" cy="16" r="2.6"/><circle cx="16" cy="24" r="3"/></g></svg>
+      <h1>GhostMesh</h1><span class="version">1.0</span>
+    </div>
+    <div class="app-status"><span id="health" class="pill offline">Connecting…</span><span class="local-label">Local network</span></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="Contacts and local device">
+      <div class="device"><div class="avatar device-avatar" aria-hidden="true">G</div><div class="device-info"><strong id="identity">Connecting…</strong><span>This device</span></div><button id="copy" type="button" class="icon-button" title="Copy full fingerprint" aria-label="Copy full fingerprint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+      <div class="sidebar-body">
+        <div class="section-heading"><h2>Contacts</h2><span id="contactcount" class="count">0</span></div>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Search contacts" aria-label="Search contacts" autocomplete="off"></label>
+        <div id="contacts" class="contacts"></div>
+        <p class="note fingerprint-note">Verify a contact's fingerprint in person before exchanging sensitive messages.</p>
+      </div>
+      <div class="sidebar-footer"><span>Known identities</span><strong id="count">0</strong></div>
+    </aside>
+    <section class="chat" aria-label="Conversation">
+      <div class="chathead"><div class="chat-person"><div class="avatar chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H10l-5 4v-4H4z" stroke-linejoin="round"/></svg></div><div class="chat-title"><h2 id="chatname">Messages</h2><p id="chatfp" class="fingerprint">Select a contact to start a conversation.</p></div></div><span class="encryption" title="Messages encrypted in transit; local history is unencrypted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Encrypted messages</span></span></div>
+      <div id="messages" class="messages" role="log" aria-label="Message history"><div class="empty">Select a contact to view your messages.</div></div>
+      <form id="sendform"><div class="compose"><textarea id="message" maxlength="4000" rows="2" placeholder="Write a message…" disabled required aria-label="Message"></textarea><div class="compose-actions"><label for="ttl">Message expires</label><select id="ttl"><option value="3600">1 hour</option><option value="86400" selected>1 day</option><option value="604800">7 days</option></select><button id="send" disabled>Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 4 18 8-18 8 4-8-4-8zm4 8h14" stroke-linejoin="round"/></svg></button></div></div></form>
+    </section>
+    <aside class="network" aria-label="Network information">
+      <div class="network-header"><h2>Network</h2><span class="muted">Live node status</span></div>
+      <section class="network-section"><div class="section-heading"><h3>Direct connections</h3><span id="online" class="count">0</span></div><div id="peers"></div><form id="peerform"><label for="address">Connect to a peer</label><div class="inline"><input id="address" placeholder="IP address:port" required autocomplete="off"><button>Add</button></div></form><p class="note" id="discovery"></p></section>
+      <section class="network-section"><h3>Local topology</h3><div id="topology" class="topology"></div><p class="note">Only directly connected peers are shown.</p></section>
+      <section class="network-section"><h3>Activity</h3><dl class="stats"><div class="stat"><dt>Relay queue</dt><dd id="queue">0</dd></div><div class="stat"><dt>Accepted for relay</dt><dd id="forwarded">0</dd></div><div class="stat"><dt>Received envelopes</dt><dd id="received">0</dd></div><div class="stat"><dt>Successful syncs</dt><dd id="syncs">0</dd></div><div class="stat"><dt>Rejected items</dt><dd id="rejected">0</dd></div></dl><p class="note">Activity counters reset when this process restarts.</p></section>
+      <section class="network-section delivery-note"><h3>Message delivery</h3><p>Messages are stored until peers reconnect. A verified recipient receipt confirms delivery.</p></section>
+    </aside>
+  </main>
+  <footer><span>GhostMesh · No central server</span><p id="notice" role="status" aria-live="polite"></p><span>Local history is not encrypted at rest.</span></footer>
+</body>
+</html>

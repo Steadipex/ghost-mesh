@@ -1,0 +1,44 @@
+test_expiry (test_ghostmesh.CryptoTests.test_expiry) ... ok
+test_identity_persists (test_ghostmesh.CryptoTests.test_identity_persists) ... ok
+test_invalid_payload (test_ghostmesh.CryptoTests.test_invalid_payload) ... ok
+test_peer_validation (test_ghostmesh.CryptoTests.test_peer_validation) ... ok
+test_roundtrip (test_ghostmesh.CryptoTests.test_roundtrip) ... ok
+test_store_dedup_and_persistence (test_ghostmesh.CryptoTests.test_store_dedup_and_persistence) ... ok
+test_tampered_card (test_ghostmesh.CryptoTests.test_tampered_card) ... ok
+test_tampered_ciphertext (test_ghostmesh.CryptoTests.test_tampered_ciphertext) ... ok
+test_tampered_header (test_ghostmesh.CryptoTests.test_tampered_header) ... ok
+test_wrong_recipient (test_ghostmesh.CryptoTests.test_wrong_recipient) ... ok
+test_direct_delivery_dedup_receipts (test_ghostmesh.MeshTests.test_direct_delivery_dedup_receipts) ... ok
+test_forged_receipt_wrong_sender (test_ghostmesh.MeshTests.test_forged_receipt_wrong_sender) ... ok
+test_invalid_remote_envelope (test_ghostmesh.MeshTests.test_invalid_remote_envelope) ... ok
+test_multi_hop_and_offline_recovery (test_ghostmesh.MeshTests.test_multi_hop_and_offline_recovery) ... ok
+test_recovery_of_unprocessed_local_envelope (test_ghostmesh.MeshTests.test_recovery_of_unprocessed_local_envelope) ... ok
+test_ui_security_and_send (test_ghostmesh.MeshTests.test_ui_security_and_send) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.261s
+
+OK
+PASS: encrypted envelope reached relay while Bob was offline (106.54 ms)
+PASS: relay retained the envelope after restart
+PASS: Bob received message and Alice received authenticated receipt (263.7 ms after reconnect)
+{
+  "topology": "Alice <-> Relay <-> Bob",
+  "offline_to_relay_ms": 106.54,
+  "reconnect_to_receipt_ms": 263.7,
+  "relay_plaintext_messages": 0,
+  "sender_status": "delivered"
+}
+PASS: encrypted envelope reached relay while Bob was offline (154.22 ms)
+PASS: relay retained the envelope after restart
+PASS: Bob received message and Alice received authenticated receipt (258.06 ms after reconnect)
+{
+  "topology": "Alice <-> Relay <-> Bob",
+  "offline_to_relay_ms": 154.22,
+  "reconnect_to_receipt_ms": 258.06,
+  "relay_plaintext_messages": 0,
+  "sender_status": "delivered"
+}
+
+PASS: UDP broadcast discovery and identity synchronization on two local Linux nodes (not physical Wi-Fi devices).
+PASS: JavaScript syntax check
